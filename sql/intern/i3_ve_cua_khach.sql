@@ -1,1 +1,9 @@
 -- I3. Vé đã xác nhận của khách an.nguyen@example.com (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
+select b.id, m.title, s.start_time, b.quantity, b.total_amount
+from bookings b
+         join customers c on b.customer_id = c.id
+         join showtimes s on b.showtime_id = s.id
+         join movies m on s.MOVIE_ID = m.ID
+where b.status = 'CONFIRMED'
+  and c.EMAIL = 'an.nguyen@example.com'
+order by s.start_time asc

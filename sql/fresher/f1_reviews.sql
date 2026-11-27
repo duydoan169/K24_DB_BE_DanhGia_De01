@@ -1,5 +1,18 @@
 -- F1. Lệnh CREATE TABLE reviews (xem đề). Chỉ tạo bảng reviews, không sửa bảng có sẵn.
-SELECT title, release_date
-FROM movies
-WHERE genre = 'ACTION'
-ORDER BY release_date DESC, title ASC
+CREATE TABLE reviews (
+                         id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                         customer_id BIGINT NOT NULL,
+                         movie_id BIGINT NOT NULL,
+                         rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                         content VARCHAR(500),
+                         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                         CONSTRAINT fk_reviews_customer
+                             FOREIGN KEY (customer_id) REFERENCES customers(id),
+
+                         CONSTRAINT fk_reviews_movie
+                             FOREIGN KEY (movie_id) REFERENCES movies(id),
+
+                         CONSTRAINT uq_customer_movie
+                             UNIQUE (customer_id, movie_id)
+);
